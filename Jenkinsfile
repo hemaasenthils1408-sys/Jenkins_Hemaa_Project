@@ -1,35 +1,34 @@
 pipeline {
-    agent any
+    agent any  // Run on any available agent
 
     stages {
-        stage('Checkout') {
+        stage('1. Checkout') {
             steps {
-                echo 'Cloning repository...'
-                git url: 'https://github.com/yourusername/Jenkins_Hemaa_Project.git', branch: "${env.BRANCH_NAME}", credentialsId: 'git-credentials'
+                // DO NOT add a 'git' or 'checkout' command here.
+                // The code is already checked out automatically by the Multibranch job.
+                echo 'Code was automatically checked out.'
             }
         }
-
-        stage('Build') {
+        stage('2. Build') {
+            steps {
+                echo 'Building the project...'
+                // Example: sh 'mvn clean install'
+            }
+        }
+        stage('3. Test') {
+            steps {
+                echo 'Running tests...'
+                // Example: sh 'mvn test'
+            }
+        }
+        stage('4. Deploy to Prod') {
+            // This stage ONLY runs on the 'main' branch.
+            // This is part of your "branch building strategy".
             when {
                 branch 'main'
             }
             steps {
-                echo 'Building main branch by Hemaa'
-            }
-        }
-
-        stage('Test') {
-            when {
-                branch 'develop'
-            }
-            steps {
-                echo 'Testing develop branch by Hemaa'
-            }
-        }
-
-        stage('Merge Request') {
-            steps {
-                echo 'Merge request automation running by Hemaa'
+                echo 'Deploying to Production...'
             }
         }
     }
